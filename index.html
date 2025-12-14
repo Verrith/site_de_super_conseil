@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Rage Bate Netchaev.exe</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+
+  <div class="page" id="page">
+    <h1>Comment rage bate un Netchaev en 5 étape</h1>
+
+    <section>
+      <h2>Étape 1: lui dire qu'il n'est pas assée beau pour ce connecté au wifi</h2>
+      <p>ça na rien a voir la beauté au wifi, mais ça énerve un Netchaev, car il est tellement narcisique qu'il ne remarque pas les gens autour de lui.</p>
+    </section>
+
+    <section>
+      <h2>Étape 2: lui dire qu'il triche au jeu de société ou aute</h2>
+      <p>tu a juste a dire "oui tu a tricher" il vas partir dans un débàt pour dire que non, mais ça marche il faut juste continuer a dire qu'il a tricher a un jeu</p>
+    </section>
+
+    <section>
+      <h2>Étape 3: lui dire qu'il ne peut battre un objet sexuel...</h2>
+      <p>franchement j'ai pas besoin de dire plus tout est là...</p>
+    </section>
+
+    <section>
+      <h2>Étape 4: lui dire que ça ne va jamais marcher avec une fille, car le gars agie de la mauvaise façon</h2>
+      <p>tu dis juste que ça marche pas et ce qui fait n'est pas correct et il vas pété un cable et vous dire que tes juste jaloux et que tes un chien qui suit la meuf partout</p>
+      <br>
+      <p>N'oublier pas que le Netchaev, vas vous insulter mais vous n'avait aucun droit sous aucun prétexte de le dire a la fille<br>
+      aussi non il risque de vous écrire ceci:</p>
+      <p style="background-color:rgb(82, 82, 255); margin: 30px; padding: 10px; border-radius: 12px; color: white;">hypocrite comme  une moune je vois que monssieur s'abaisse à bas niveau</p><br>
+        <p style="color: red;">Oublier pas mais le Netchaev n'a pas utiliser le bon terme de moune qui veux dire chate ou femme et que les femme sont autant respectable que les hommes sauf pour le Netchaev qui est un être appart.</p>
+    </section>
+
+    <section>
+      <h2>Étape 5: ce lien marche a tout les coups</h2>
+      <button class="play-btn" id="voilaBtn" type="button">VOILA</button>
+    </section>
+  </div>
+
+  <!-- Calque vidéo -->
+  <div class="video-overlay" id="videoOverlay" oncontextmenu="return false;">
+    <video id="fullVideo"
+       src="you-are-an-idiot-hahahahaha.mp4"
+       playsinline
+       preload="auto"
+       muted="false"
+       loop>
+       <!-- Pas d'attribut controls -->
+    </video>
+  </div>
+
+  <script>
+    const btn = document.getElementById('voilaBtn');
+    const overlay = document.getElementById('videoOverlay');
+    const video = document.getElementById('fullVideo');
+    const page = document.getElementById('page');
+
+    // Empêche certaines tentatives d’arrêt via clavier (non garanti partout)
+    window.addEventListener('keydown', (e) => {
+      const blocked = ['MediaPlayPause', 'MediaStop', 'Space'];
+      if (blocked.includes(e.code)) e.preventDefault();
+    });
+
+    btn.addEventListener('click', async () => {
+      try {
+        // Affiche la vidéo en plein écran visuel
+        overlay.style.display = 'block';
+        document.body.classList.add('no-scroll');
+        page.style.display = 'none';
+
+        // Tente de demander le mode plein écran natif (optionnel)
+        if (overlay.requestFullscreen) {
+          try { await overlay.requestFullscreen(); } catch (_) {}
+        }
+
+        // Lecture avec son (autorisé car déclenché par clic)
+        video.muted = false;
+        video.autoplay = true;
+
+        // Démarre la lecture
+        await video.play();
+
+        // Empêche la pause involontaire (non garanti sur tous navigateurs)
+        video.addEventListener('pause', () => {
+          // Relance immédiatement si mis en pause
+          video.play().catch(() => {});
+        });
+
+      } catch (err) {
+        // Si la lecture échoue, on tente en muet puis on réactive le son
+        try {
+          video.muted = true;
+          await video.play();
+          setTimeout(() => { video.muted = false; }, 250);
+        } catch (e) {
+          // Fallback simple: réaffiche la page si rien ne marche
+          overlay.style.display = 'none';
+          page.style.display = 'block';
+          document.body.classList.remove('no-scroll');
+          alert("Impossible de lancer la vidéo. Vérifie l’URL ou les permissions du navigateur.");
+        }
+      }
+    });
+
+    // Évite clic pour pause sur la vidéo
+    video.addEventListener('click', (e) => e.preventDefault());
+  </script>
+</body>
+</html>
